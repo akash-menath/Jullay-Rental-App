@@ -60,7 +60,6 @@ import {
     Phone,
     Email,
     LocationOn,
-    Diamond,
     Schedule,
     ShoppingCart,
     CameraAlt,
@@ -69,6 +68,7 @@ import {
     FilterList,
 } from '@mui/icons-material'
 import { useNavigate } from 'react-router-dom'
+import Logo from '../../components/common/Logo'
 
 const CreateBooking = () => {
     const navigate = useNavigate()
@@ -642,7 +642,7 @@ const CreateBooking = () => {
                         color: 'primary.main',
                         justifyContent: 'center'
                     }}>
-                        <Diamond /> Select Jewelry Items
+                        <Logo size={20} color="#1976d2" /> Select Jewelry Items
                     </Typography>
                     <Typography variant="h6" color="text.secondary" sx={{ mb: 2 }}>
                         Choose your method: Search & Browse OR Scan QR Codes
@@ -1242,7 +1242,15 @@ const CreateBooking = () => {
                     <Stepper activeStep={activeStep} alternativeLabel>
                         {steps.map((label) => (
                             <Step key={label}>
-                                <StepLabel>{label}</StepLabel>
+                                <StepLabel
+                                    StepIconComponent={() => (
+                                        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                            <Logo size={20} color="#1976d2" />
+                                        </Box>
+                                    )}
+                                >
+                                    {label}
+                                </StepLabel>
                             </Step>
                         ))}
                     </Stepper>
@@ -1504,7 +1512,7 @@ const CreateBooking = () => {
                 }}>
                     <Box display="flex" alignItems="center" justifyContent="space-between">
                         <Box display="flex" alignItems="center" gap={1}>
-                            <Diamond />
+                            <Logo size={20} color="#667eea" />
                             Browse Jewelry Collection
                         </Box>
                         <IconButton

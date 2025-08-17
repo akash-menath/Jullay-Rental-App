@@ -32,6 +32,7 @@ import {
 import { useAuth } from '../../context/AuthContext'
 import { useSidebar } from './Layout'
 import { branches } from '../../data/dummyData'
+import Logo from '../common/Logo'
 
 const Sidebar = ({ onMobileClose }) => {
     const location = useLocation()
@@ -246,20 +247,20 @@ const Sidebar = ({ onMobileClose }) => {
 
                 {isCollapsed ? (
                     <>
-                        <Avatar
-                            className="collapsed-logo"
+                        <Box
                             sx={{
+                                display: 'flex',
+                                justifyContent: 'center',
+                                alignItems: 'center',
                                 width: 40,
                                 height: 40,
                                 mx: 'auto',
-                                bgcolor: 'rgba(255,255,255,0.2)',
-                                fontSize: '1.2rem',
-                                fontWeight: 'bold',
                                 transition: 'opacity 0.3s ease',
                             }}
+                            className="collapsed-logo"
                         >
-                            JR
-                        </Avatar>
+                            <Logo size={32} color="#FFD700" />
+                        </Box>
 
                         {/* Hover expand arrow - appears on logo hover when collapsed */}
                         <IconButton
@@ -288,11 +289,14 @@ const Sidebar = ({ onMobileClose }) => {
                     </>
                 ) : (
                     <>
+                        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 1 }}>
+                            <Logo size={48} color="#FFD700" />
+                        </Box>
                         <Typography variant="h5" sx={{ fontWeight: 'bold', color: 'white' }}>
-                            Jullay Rental
+                            GOLDEN CUP
                         </Typography>
                         <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.8)' }}>
-                            Management System
+                            Bridal Rental System
                         </Typography>
                     </>
                 )}

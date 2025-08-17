@@ -1,104 +1,200 @@
-// Dummy data for the Jullay Rental Web App Prototype
+// Dummy data for the Golden Cup Rental Web App Prototype
 
+// Users
 export const users = [
     {
         id: 1,
-        email: 'owner@jullay.com',
+        name: 'Admin User',
+        email: 'owner@goldencup.com',
         password: 'owner123',
         role: 'owner',
-        name: 'Rajesh Kumar',
-        avatar: '/api/placeholder/150/150',
+        branchId: null,
         phone: '+91 98765 43210',
-        lastLogin: new Date().toISOString(),
-        isActive: true,
+        avatar: '/avatars/admin.jpg'
     },
     {
         id: 2,
-        email: 'staff1@jullay.com',
+        name: 'Staff User 1',
+        email: 'staff1@goldencup.com',
         password: 'staff123',
         role: 'staff',
-        name: 'Priya Sharma',
-        avatar: '/api/placeholder/150/150',
-        phone: '+91 98765 43211',
         branchId: 1,
-        lastLogin: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
-        isActive: true,
-        permissions: ['bookings', 'clients', 'items', 'payments'],
+        phone: '+91 98765 43211',
+        avatar: '/avatars/staff1.jpg'
     },
     {
         id: 3,
-        email: 'staff2@jullay.com',
+        name: 'Staff User 2',
+        email: 'staff2@goldencup.com',
         password: 'staff123',
         role: 'staff',
-        name: 'Amit Singh',
-        avatar: '/api/placeholder/150/150',
-        phone: '+91 98765 43212',
         branchId: 2,
-        lastLogin: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-        isActive: true,
-        permissions: ['bookings', 'clients', 'items'],
-    },
+        phone: '+91 98765 43212',
+        avatar: '/avatars/staff2.jpg'
+    }
 ]
 
+// Branches
 export const branches = [
     {
         id: 1,
-        name: 'Main Branch - Delhi',
-        address: '123 Main Street, Connaught Place, New Delhi - 110001',
-        phone: '+91 11 2345 6789',
-        email: 'delhi@jullay.com',
-        manager: 'Priya Sharma',
-        staffCount: 5,
-        itemCount: 45,
-        monthlyRevenue: 150000,
-        isActive: true,
-        workingHours: {
-            weekdays: '9:00 AM - 8:00 PM',
-            weekends: '10:00 AM - 6:00 PM',
-        },
-        coordinates: { lat: 28.6139, lng: 77.2090 },
+        name: 'Main Branch - Leh',
+        address: 'Main Market, Leh, Ladakh 194101',
+        phone: '+91 98765 43210',
+        email: 'delhi@goldencup.com',
+        manager: 'Sonam Wangdu',
+        staff: 5,
+        status: 'active',
+        createdAt: '2024-01-15',
+        analytics: {
+            monthlyRevenue: 450000,
+            totalBookings: 125,
+            popularItems: ['Diamond Necklace', 'Gold Earrings', 'Pearl Set'],
+            staffPerformance: [
+                { name: 'Tenzin Wangmo', bookings: 45, revenue: 180000 },
+                { name: 'Lobzang Dorje', bookings: 38, revenue: 152000 },
+                { name: 'Dolma Angmo', bookings: 42, revenue: 168000 }
+            ],
+            recentBookings: [
+                { id: 'BK001', client: 'Priya Sharma', amount: 15000, date: '2024-01-20' },
+                { id: 'BK002', client: 'Amit Patel', amount: 22000, date: '2024-01-19' },
+                { id: 'BK003', client: 'Sunita Devi', amount: 18000, date: '2024-01-18' }
+            ],
+            inventory: {
+                totalItems: 150,
+                availableItems: 120,
+                rentedItems: 30,
+                lowStockItems: 5
+            }
+        }
     },
     {
         id: 2,
-        name: 'Branch 2 - Mumbai',
-        address: '456 Marine Drive, Mumbai - 400020',
-        phone: '+91 22 2345 6789',
-        email: 'mumbai@jullay.com',
-        manager: 'Amit Singh',
-        staffCount: 3,
-        itemCount: 30,
-        monthlyRevenue: 120000,
-        isActive: true,
-        workingHours: {
-            weekdays: '9:00 AM - 8:00 PM',
-            weekends: '10:00 AM - 6:00 PM',
-        },
-        coordinates: { lat: 19.0760, lng: 72.8777 },
+        name: 'Kargil Branch',
+        address: 'Central Market, Kargil, Ladakh 194103',
+        phone: '+91 98765 43211',
+        email: 'mumbai@goldencup.com',
+        manager: 'Rigzin Namgyal',
+        staff: 3,
+        status: 'active',
+        createdAt: '2024-02-01',
+        analytics: {
+            monthlyRevenue: 320000,
+            totalBookings: 89,
+            popularItems: ['Silver Necklace', 'Gold Bangles', 'Diamond Ring'],
+            staffPerformance: [
+                { name: 'Lobzang Dorje', bookings: 32, revenue: 128000 },
+                { name: 'Rigzin Norbu', bookings: 28, revenue: 112000 },
+                { name: 'Tenzin Dolma', bookings: 29, revenue: 116000 }
+            ],
+            recentBookings: [
+                { id: 'BK004', client: 'Ravi Kumar', amount: 12000, date: '2024-01-20' },
+                { id: 'BK005', client: 'Meera Singh', amount: 25000, date: '2024-01-19' },
+                { id: 'BK006', client: 'Arjun Mehta', amount: 16000, date: '2024-01-18' }
+            ],
+            inventory: {
+                totalItems: 100,
+                availableItems: 75,
+                rentedItems: 25,
+                lowStockItems: 3
+            }
+        }
     },
     {
         id: 3,
-        name: 'Branch 3 - Bangalore',
-        address: '789 MG Road, Bangalore - 560001',
-        phone: '+91 80 2345 6789',
-        email: 'bangalore@jullay.com',
-        manager: 'Sunita Reddy',
-        staffCount: 4,
-        itemCount: 35,
-        monthlyRevenue: 135000,
-        isActive: true,
-        workingHours: {
-            weekdays: '9:00 AM - 8:00 PM',
-            weekends: '10:00 AM - 6:00 PM',
-        },
-        coordinates: { lat: 12.9716, lng: 77.5946 },
-    },
+        name: 'Nubra Valley Branch',
+        address: 'Diskit, Nubra Valley, Ladakh 194401',
+        phone: '+91 98765 43212',
+        email: 'bangalore@goldencup.com',
+        manager: 'Tenzin Dolma',
+        staff: 2,
+        status: 'active',
+        createdAt: '2024-02-15',
+        analytics: {
+            monthlyRevenue: 280000,
+            totalBookings: 67,
+            popularItems: ['Traditional Necklace', 'Gold Earrings', 'Silver Bracelet'],
+            staffPerformance: [
+                { name: 'Dolma Angmo', bookings: 35, revenue: 140000 },
+                { name: 'Rigzin Norbu', bookings: 32, revenue: 128000 }
+            ],
+            recentBookings: [
+                { id: 'BK007', client: 'Kavya Reddy', amount: 18000, date: '2024-01-20' },
+                { id: 'BK008', client: 'Vikram Singh', amount: 22000, date: '2024-01-19' },
+                { id: 'BK009', client: 'Anjali Sharma', amount: 14000, date: '2024-01-18' }
+            ],
+            inventory: {
+                totalItems: 80,
+                availableItems: 60,
+                rentedItems: 20,
+                lowStockItems: 2
+            }
+        }
+    }
 ]
 
+// Clients
+export const clients = [
+    {
+        id: 1,
+        name: 'Priya Sharma',
+        email: 'priya@goldencup.com',
+        phone: '+91 98765 43213',
+        address: 'House No. 123, Leh Market, Ladakh',
+        totalBookings: 15,
+        totalSpent: 225000,
+        lastBooking: '2024-01-15',
+        status: 'active',
+        preferences: ['Diamond Jewelry', 'Traditional Sets'],
+        notes: 'Prefers traditional bridal jewelry sets'
+    },
+    {
+        id: 2,
+        name: 'Amit Patel',
+        email: 'amit@goldencup.com',
+        phone: '+91 98765 43214',
+        address: 'Flat 45, Kargil Heights, Ladakh',
+        totalBookings: 8,
+        totalSpent: 120000,
+        lastBooking: '2024-01-10',
+        status: 'active',
+        preferences: ['Gold Jewelry', 'Modern Designs'],
+        notes: 'Likes modern and contemporary designs'
+    },
+    {
+        id: 3,
+        name: 'Sunita Devi',
+        email: 'sunita@goldencup.com',
+        phone: '+91 98765 43215',
+        address: 'Village Road, Nubra Valley, Ladakh',
+        totalBookings: 12,
+        totalSpent: 180000,
+        lastBooking: '2024-01-12',
+        status: 'active',
+        preferences: ['Pearl Jewelry', 'Classic Sets'],
+        notes: 'Regular customer, prefers pearl jewelry'
+    },
+    {
+        id: 4,
+        name: 'Ravi Kumar',
+        email: 'ravi@goldencup.com',
+        phone: '+91 98765 43216',
+        address: 'Main Street, Leh, Ladakh',
+        totalBookings: 6,
+        totalSpent: 90000,
+        lastBooking: '2024-01-08',
+        status: 'active',
+        preferences: ['Silver Jewelry', 'Traditional'],
+        notes: 'New customer, interested in traditional silver jewelry'
+    }
+]
+
+// Staff
 export const staff = [
     {
         id: 1,
         name: 'Priya Sharma',
-        email: 'priya@jullay.com',
+        email: 'priya@goldencup.com',
         phone: '+91 98765 43211',
         role: 'Branch Manager',
         branchId: 1,
@@ -111,7 +207,7 @@ export const staff = [
     {
         id: 2,
         name: 'Amit Singh',
-        email: 'amit@jullay.com',
+        email: 'amit@goldencup.com',
         phone: '+91 98765 43212',
         role: 'Senior Staff',
         branchId: 2,
@@ -124,7 +220,7 @@ export const staff = [
     {
         id: 3,
         name: 'Sunita Reddy',
-        email: 'sunita@jullay.com',
+        email: 'sunita@goldencup.com',
         phone: '+91 98765 43213',
         role: 'Branch Manager',
         branchId: 3,
@@ -137,7 +233,7 @@ export const staff = [
     {
         id: 4,
         name: 'Ravi Kumar',
-        email: 'ravi@jullay.com',
+        email: 'ravi@goldencup.com',
         phone: '+91 98765 43214',
         role: 'Staff',
         branchId: 1,
@@ -149,65 +245,7 @@ export const staff = [
     },
 ]
 
-export const clients = [
-    {
-        id: 1,
-        name: 'Arjun Mehta',
-        email: 'arjun@gmail.com',
-        phone: '+91 98765 55001',
-        address: '123 Park Street, Mumbai - 400001',
-        idProof: 'AADHAR',
-        idNumber: '1234 5678 9012',
-        joinDate: '2023-01-10',
-        totalBookings: 15,
-        totalSpent: 45000,
-        status: 'active',
-        notes: 'Regular customer, prefers premium items',
-        emergencyContact: '+91 98765 55002',
-        documents: [
-            { name: 'Aadhar Card', url: '/documents/aadhar_arjun.pdf' },
-            { name: 'Driving License', url: '/documents/dl_arjun.pdf' },
-        ],
-    },
-    {
-        id: 2,
-        name: 'Sneha Patel',
-        email: 'sneha@gmail.com',
-        phone: '+91 98765 55003',
-        address: '456 Brigade Road, Bangalore - 560001',
-        idProof: 'PASSPORT',
-        idNumber: 'P1234567',
-        joinDate: '2023-02-15',
-        totalBookings: 8,
-        totalSpent: 24000,
-        status: 'active',
-        notes: 'Event planner, bulk bookings',
-        emergencyContact: '+91 98765 55004',
-        documents: [
-            { name: 'Passport', url: '/documents/passport_sneha.pdf' },
-        ],
-    },
-    {
-        id: 3,
-        name: 'Vikram Joshi',
-        email: 'vikram@gmail.com',
-        phone: '+91 98765 55005',
-        address: '789 CP, New Delhi - 110001',
-        idProof: 'AADHAR',
-        idNumber: '9876 5432 1098',
-        joinDate: '2023-03-20',
-        totalBookings: 12,
-        totalSpent: 36000,
-        status: 'active',
-        notes: 'Corporate events, reliable customer',
-        emergencyContact: '+91 98765 55006',
-        documents: [
-            { name: 'Aadhar Card', url: '/documents/aadhar_vikram.pdf' },
-            { name: 'PAN Card', url: '/documents/pan_vikram.pdf' },
-        ],
-    },
-]
-
+// Categories
 export const categories = [
     { id: 1, name: 'Audio Visual', icon: '🎵', color: '#3b82f6' },
     { id: 2, name: 'Furniture', icon: '🪑', color: '#10b981' },
@@ -217,6 +255,7 @@ export const categories = [
     { id: 6, name: 'Decoration', icon: '🎨', color: '#ec4899' },
 ]
 
+// Items
 export const items = [
     {
         id: 1,
@@ -345,6 +384,7 @@ export const items = [
     },
 ]
 
+// Bookings
 export const bookings = [
     {
         id: 1,
@@ -415,6 +455,7 @@ export const bookings = [
     },
 ]
 
+// Payments
 export const payments = [
     {
         id: 1,
@@ -438,6 +479,7 @@ export const payments = [
     },
 ]
 
+// Expenses
 export const expenses = [
     {
         id: 1,
@@ -477,6 +519,7 @@ export const expenses = [
     },
 ]
 
+// Notifications
 export const notifications = [
     {
         id: 1,
@@ -510,6 +553,7 @@ export const notifications = [
     },
 ]
 
+// Dashboard Stats
 export const dashboardStats = {
     totalRevenue: 405000,
     totalBookings: 156,
@@ -521,6 +565,7 @@ export const dashboardStats = {
     revenueGrowth: 8.3,
 }
 
+// Chart Data
 export const chartData = {
     revenueChart: [
         { month: 'Jan', revenue: 45000, bookings: 15 },
@@ -548,7 +593,7 @@ export const chartData = {
 // Settings data
 export const settings = {
     general: {
-        companyName: 'Jullay Rental Services',
+        companyName: 'Golden Cup Rental Services',
         logo: '/logo.png',
         currency: 'INR',
         timezone: 'Asia/Kolkata',
@@ -586,4 +631,25 @@ export const dummyData = {
     dashboardStats,
     chartData,
     settings,
+}
+
+// Business Settings
+export const businessSettings = {
+    companyName: 'Golden Cup Rental Services',
+    address: 'Main Market, Leh, Ladakh 194101',
+    phone: '+91 98765 43210',
+    email: 'info@goldencup.com',
+    website: 'www.goldencup.com',
+    gst: 'GST123456789',
+    currency: 'INR',
+    timezone: 'Asia/Kolkata',
+    businessHours: {
+        monday: '09:00-18:00',
+        tuesday: '09:00-18:00',
+        wednesday: '09:00-18:00',
+        thursday: '09:00-18:00',
+        friday: '09:00-18:00',
+        saturday: '09:00-16:00',
+        sunday: 'Closed'
+    }
 }

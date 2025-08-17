@@ -35,6 +35,7 @@ import {
 } from '@mui/icons-material'
 import { useAuth } from '../../context/AuthContext'
 import toast from 'react-hot-toast'
+import Logo from '../../components/common/Logo'
 
 const Login = () => {
     const [formData, setFormData] = useState({
@@ -116,12 +117,12 @@ const Login = () => {
     const handleDemoLogin = (userType) => {
         if (userType === 'owner') {
             setFormData({
-                email: 'owner@jullay.com',
+                email: 'owner@goldencup.com',
                 password: 'owner123',
             })
         } else {
             setFormData({
-                email: 'staff1@jullay.com',
+                email: 'staff1@goldencup.com',
                 password: 'staff123',
             })
         }
@@ -172,67 +173,6 @@ const Login = () => {
                 }}
             />
 
-            {/* Floating Jewelry Icons */}
-            <Box
-                sx={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    overflow: 'hidden',
-                    pointerEvents: 'none',
-                }}
-            >
-                {[...Array(8)].map((_, i) => (
-                    <Diamond
-                        key={i}
-                        sx={{
-                            position: 'absolute',
-                            color: 'rgba(255, 215, 0, 0.1)',
-                            fontSize: Math.random() * 40 + 20,
-                            top: `${Math.random() * 100}%`,
-                            left: `${Math.random() * 100}%`,
-                            animation: `float ${Math.random() * 3 + 4}s ease-in-out infinite`,
-                            animationDelay: `${Math.random() * 2}s`,
-                            '@keyframes float': {
-                                '0%, 100%': {
-                                    transform: 'translateY(0px) rotate(0deg)',
-                                    opacity: 0.1,
-                                },
-                                '50%': {
-                                    transform: 'translateY(-20px) rotate(180deg)',
-                                    opacity: 0.3,
-                                },
-                            },
-                        }}
-                    />
-                ))}
-                {[...Array(6)].map((_, i) => (
-                    <Stars
-                        key={`star-${i}`}
-                        sx={{
-                            position: 'absolute',
-                            color: 'rgba(255, 255, 255, 0.15)',
-                            fontSize: Math.random() * 30 + 15,
-                            top: `${Math.random() * 100}%`,
-                            left: `${Math.random() * 100}%`,
-                            animation: `twinkle ${Math.random() * 2 + 3}s ease-in-out infinite`,
-                            animationDelay: `${Math.random() * 2}s`,
-                            '@keyframes twinkle': {
-                                '0%, 100%': {
-                                    opacity: 0.1,
-                                    transform: 'scale(1)',
-                                },
-                                '50%': {
-                                    opacity: 0.4,
-                                    transform: 'scale(1.2)',
-                                },
-                            },
-                        }}
-                    />
-                ))}
-            </Box>
 
             <Container maxWidth="xl" sx={{ minHeight: '100vh', display: 'flex', alignItems: 'center', py: 4 }}>
                 <Grid container spacing={0} sx={{ minHeight: '80vh' }}>
@@ -255,10 +195,8 @@ const Login = () => {
                             >
                                 {/* Main Jewelry Icon */}
                                 <Box sx={{ position: 'relative', mb: 4 }}>
-                                    <Diamond
+                                    <Box
                                         sx={{
-                                            fontSize: 120,
-                                            color: '#FFD700',
                                             filter: 'drop-shadow(0 0 20px rgba(255, 215, 0, 0.5))',
                                             animation: 'sparkle 2s ease-in-out infinite',
                                             '@keyframes sparkle': {
@@ -271,8 +209,12 @@ const Login = () => {
                                                     filter: 'drop-shadow(0 0 30px rgba(255, 215, 0, 0.8))',
                                                 },
                                             },
+                                            borderRadius: 50,
+                                            overflow: 'hidden',
                                         }}
-                                    />
+                                    >
+                                        <Logo size={120} color="#FFD700" variant="default" />
+                                    </Box>
                                     <AutoAwesome
                                         sx={{
                                             position: 'absolute',
@@ -302,10 +244,10 @@ const Login = () => {
                                         textShadow: '0 0 30px rgba(255, 215, 0, 0.3)',
                                     }}
                                 >
-                                    Jullay Jewelry Rental
+                                    GOLDEN CUP
                                 </Typography>
                                 <Typography variant="h5" sx={{ mb: 4, opacity: 0.9, maxWidth: 600 }}>
-                                    Premium Jewelry Rental Management System for Ladakh's Finest Collections
+                                    Premium Bridal Rental Jewelry Management System
                                 </Typography>
 
                                 {/* Feature Cards */}
@@ -328,7 +270,9 @@ const Login = () => {
                                                 },
                                             }}
                                         >
-                                            <Diamond sx={{ fontSize: 40, mb: 1, color: '#FFD700' }} />
+                                            <Box sx={{ borderRadius: 50, overflow: 'hidden', mb: 1 }}>
+                                                <Logo size={40} color="#FFD700" />
+                                            </Box>
                                             <Typography variant="body2" sx={{ color: 'white', fontWeight: 500 }}>
                                                 Premium Quality
                                             </Typography>
@@ -425,22 +369,22 @@ const Login = () => {
                                     {/* Mobile Header */}
                                     {isMobile && (
                                         <Box textAlign="center" mb={3}>
-                                            <Diamond
-                                                sx={{
-                                                    fontSize: 48,
-                                                    color: '#FFD700',
-                                                    mb: 1,
-                                                    filter: 'drop-shadow(0 0 10px rgba(255, 215, 0, 0.5))',
-                                                }}
-                                            />
-                                            <Typography variant="h5" fontWeight="bold" sx={{
-                                                background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)',
-                                                backgroundClip: 'text',
-                                                WebkitBackgroundClip: 'text',
-                                                WebkitTextFillColor: 'transparent',
-                                            }}>
-                                                Jullay Jewelry Rental
-                                            </Typography>
+                                            <Box display="flex" alignItems="center" justifyContent="center" gap={2} mb={2}>
+                                                <Box sx={{ borderRadius: 50, overflow: 'hidden' }}>
+                                                    <Logo
+                                                        size={40}
+                                                        color="#FFD700"
+                                                    />
+                                                </Box>
+                                                <Typography variant="h5" fontWeight="bold" sx={{
+                                                    background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)',
+                                                    backgroundClip: 'text',
+                                                    WebkitBackgroundClip: 'text',
+                                                    WebkitTextFillColor: 'transparent',
+                                                }}>
+                                                    GOLDEN CUP
+                                                </Typography>
+                                            </Box>
                                         </Box>
                                     )}
 
@@ -477,7 +421,9 @@ const Login = () => {
                                             justifyContent: 'center',
                                             gap: 1,
                                         }}>
-                                            <Diamond sx={{ fontSize: 16, color: '#FFD700' }} />
+                                            <Box sx={{ borderRadius: 50, overflow: 'hidden' }}>
+                                                <Logo size={16} color="#FFD700" />
+                                            </Box>
                                             Demo Collection Access
                                         </Typography>
                                         <Stack direction="row" spacing={1} justifyContent="center">
@@ -600,7 +546,11 @@ const Login = () => {
                                             variant="contained"
                                             size="large"
                                             disabled={loading}
-                                            startIcon={loading ? null : <Diamond />}
+                                            startIcon={loading ? null : (
+                                                <Box sx={{ borderRadius: 50, overflow: 'hidden' }}>
+                                                    <Logo size={24} color="#FFD700" />
+                                                </Box>
+                                            )}
                                             sx={{
                                                 py: 1.8,
                                                 mb: 3,
@@ -645,15 +595,19 @@ const Login = () => {
                                     {/* Footer */}
                                     <Box textAlign="center">
                                         <Typography variant="body2" sx={{
-                                            color: 'text.secondary',
+                                            color: 'rgba(255,255,255,0.7)',
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'center',
                                             gap: 1,
                                         }}>
-                                            <Diamond sx={{ fontSize: 14, color: '#FFD700' }} />
-                                            © 2024 Jullay Jewelry Rental. Premium Collections.
-                                            <Diamond sx={{ fontSize: 14, color: '#FFD700' }} />
+                                            <Box sx={{ borderRadius: 50, overflow: 'hidden' }}>
+                                                <Logo size={14} color="#FFD700" />
+                                            </Box>
+                                            © 2024 Golden Cup. Premium Bridal Collections.
+                                            <Box sx={{ borderRadius: 50, overflow: 'hidden' }}>
+                                                <Logo size={14} color="#FFD700" />
+                                            </Box>
                                         </Typography>
                                     </Box>
                                 </CardContent>

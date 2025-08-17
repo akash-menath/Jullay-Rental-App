@@ -57,7 +57,7 @@ const StaffManagement = () => {
         {
             id: 1,
             name: 'Tenzin Wangmo',
-            email: 'tenzin@jullayrentals.com',
+            email: 'tenzin@goldencup.com',
             phone: '+91 98765 43213',
             branch: 'Main Branch - Leh',
             role: 'staff',
@@ -68,7 +68,7 @@ const StaffManagement = () => {
         {
             id: 2,
             name: 'Lobzang Dorje',
-            email: 'lobzang@jullayrentals.com',
+            email: 'lobzang@goldencup.com',
             phone: '+91 98765 43214',
             branch: 'Kargil Branch',
             role: 'staff',
@@ -79,7 +79,7 @@ const StaffManagement = () => {
         {
             id: 3,
             name: 'Dolma Angmo',
-            email: 'dolma@jullayrentals.com',
+            email: 'dolma@goldencup.com',
             phone: '+91 98765 43215',
             branch: 'Nubra Valley Branch',
             role: 'staff',
@@ -90,7 +90,7 @@ const StaffManagement = () => {
         {
             id: 4,
             name: 'Rigzin Norbu',
-            email: 'rigzin@jullayrentals.com',
+            email: 'rigzin@goldencup.com',
             phone: '+91 98765 43216',
             branch: 'Main Branch - Leh',
             role: 'manager',

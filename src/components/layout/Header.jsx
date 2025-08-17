@@ -20,6 +20,7 @@ import {
 } from '@mui/icons-material'
 import { useAuth } from '../../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
+import Logo from '../common/Logo'
 
 const Header = () => {
     const { user, logout } = useAuth()
@@ -75,13 +76,16 @@ const Header = () => {
     return (
         <Box sx={{ display: 'flex', alignItems: 'center', width: '100%', justifyContent: 'space-between' }}>
             {/* Left side - Welcome message */}
-            <Box>
-                <Typography variant="h6" sx={{ fontWeight: 600, color: 'text.primary' }}>
-                    Welcome back, {user?.name || 'User'}!
-                </Typography>
-                <Typography variant="caption" color="text.secondary">
-                    {getCurrentDateTime()}
-                </Typography>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                <Logo size={32} color="#1976d2" />
+                <Box>
+                    <Typography variant="h6" sx={{ fontWeight: 600, color: 'text.primary' }}>
+                        Welcome back, {user?.name || 'User'}!
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                        {getCurrentDateTime()}
+                    </Typography>
+                </Box>
             </Box>
 
             {/* Right side - Actions */}
@@ -115,10 +119,10 @@ const Header = () => {
                         onClick={handleProfileMenuOpen}
                         sx={{ color: 'text.secondary' }}
                     >
-                        <Avatar 
-                            sx={{ 
-                                width: 32, 
-                                height: 32, 
+                        <Avatar
+                            sx={{
+                                width: 32,
+                                height: 32,
                                 bgcolor: 'primary.main',
                                 fontSize: '0.875rem'
                             }}

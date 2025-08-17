@@ -58,13 +58,13 @@ export const AuthProvider = ({ children }) => {
 
     // Check for existing session on mount
     useEffect(() => {
-        const savedUser = localStorage.getItem('jullay_user')
+        const savedUser = localStorage.getItem('goldencup_user')
         if (savedUser) {
             try {
                 const user = JSON.parse(savedUser)
                 dispatch({ type: 'LOGIN_SUCCESS', payload: user })
             } catch (error) {
-                localStorage.removeItem('jullay_user')
+                localStorage.removeItem('goldencup_user')
             }
         }
     }, [])
@@ -86,7 +86,7 @@ export const AuthProvider = ({ children }) => {
             const { password: _, ...userWithoutPassword } = user
 
             // Save to localStorage
-            localStorage.setItem('jullay_user', JSON.stringify(userWithoutPassword))
+            localStorage.setItem('goldencup_user', JSON.stringify(userWithoutPassword))
 
             dispatch({ type: 'LOGIN_SUCCESS', payload: userWithoutPassword })
             return { success: true }
@@ -98,7 +98,7 @@ export const AuthProvider = ({ children }) => {
 
     // Logout function
     const logout = () => {
-        localStorage.removeItem('jullay_user')
+        localStorage.removeItem('goldencup_user')
         dispatch({ type: 'LOGOUT' })
     }
 

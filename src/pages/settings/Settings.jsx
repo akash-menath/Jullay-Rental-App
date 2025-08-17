@@ -49,11 +49,11 @@ const Settings = () => {
     const [tabValue, setTabValue] = useState(0)
     const [userDialog, setUserDialog] = useState(false)
     const [businessSettings, setBusinessSettings] = useState({
-        companyName: 'Jullay Rentals',
-        address: 'Main Market, Leh, Ladakh 194101',
+        companyName: 'Golden Cup',
+        address: 'Main Market, Leh, Ladakh',
         phone: '+91 98765 43210',
-        email: 'info@jullayrentals.com',
-        website: 'www.jullayrentals.com',
+        email: 'info@goldencup.com',
+        website: 'www.goldencup.com',
         gst: 'GST123456789',
         currency: 'INR',
         timezone: 'Asia/Kolkata',
@@ -91,7 +91,7 @@ const Settings = () => {
         {
             id: 1,
             name: 'Admin User',
-            email: 'admin@jullayrentals.com',
+            email: 'admin@goldencup.com',
             role: 'owner',
             branch: 'All Branches',
             lastLogin: '2024-01-15 14:30:00',
@@ -100,7 +100,7 @@ const Settings = () => {
         {
             id: 2,
             name: 'Tenzin Wangmo',
-            email: 'tenzin@jullayrentals.com',
+            email: 'tenzin@goldencup.com',
             role: 'staff',
             branch: 'Main Branch - Leh',
             lastLogin: '2024-01-15 10:15:00',
@@ -109,7 +109,7 @@ const Settings = () => {
         {
             id: 3,
             name: 'Lobzang Dorje',
-            email: 'lobzang@jullayrentals.com',
+            email: 'lobzang@goldencup.com',
             role: 'staff',
             branch: 'Kargil Branch',
             lastLogin: '2024-01-14 16:45:00',
